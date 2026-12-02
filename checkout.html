@@ -72,7 +72,13 @@
     .success-screen p{font-size:15px;color:var(--muted);line-height:1.8;margin-bottom:24px;}
     .success-btn{display:inline-block;background:var(--red);color:#fff;padding:14px 32px;font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:700;text-decoration:none;border-radius:3px;}
     @media(max-width:768px){.page-wrap{grid-template-columns:1fr;}.order-summary{position:static;}.form-row{grid-template-columns:1fr;}nav{padding:0 20px;}}
-  </style>
+  
+:root{--red:#43553a;--red-dark:#263523;--red-light:#c9ef75;--red-pale:#edf1e4;--white:#fff;--off-white:#f4f3eb;--ink:#20231d;--muted:#62675a;--border:#dcded3}
+body{background:var(--off-white);font-family:'DM Sans',Arial,sans-serif;line-height:1.6}nav{background:#f4f3eb;height:auto;min-height:72px;padding:16px clamp(18px,5vw,70px);gap:16px}.logo-top{font-family:'DM Sans',sans-serif;font-weight:800;letter-spacing:-1px;font-size:25px}.logo-top span{color:#43553a}.nav-back,.success-btn{border-radius:100px;background:#20231d;color:#fff}a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid #72864d;outline-offset:3px} .hero h1,.section h2,.form-title,.summary-plan-name{font-family:'DM Sans',Arial,sans-serif;letter-spacing:-.04em}.hero h1 em{color:#c9ef75}.hero-meta,.hero-eyebrow{color:#d6dacd}.hero{padding:70px 20px}.content{max-width:850px;background:#fff;margin:32px auto;padding:clamp(22px,5vw,60px);border:1px solid var(--border);border-radius:20px}.section h2{line-height:1.25}.section p,.section li{line-height:1.8}.page-wrap{max-width:1100px;gap:28px;padding-top:48px}.checkout-form,.summary-card{border-radius:22px;box-shadow:0 12px 36px #20231d08}.checkout-form{padding:clamp(20px,4vw,42px)}.form-title{font-size:clamp(26px,4vw,38px);line-height:1.15}.fi{border-radius:10px}.fi::placeholder{color:#73776c}.summary-header{padding:26px}.summary-plan-badge{background:#c9ef75;color:#20231d}.summary-body{padding:24px}.trust-item{border-radius:12px}.form-error{color:#9e2929}.powered-by{color:#62675a}.change-plan{letter-spacing:.05em}.secure-badge{font-size:12px}.pay-note a{text-decoration:underline}@media(max-width:768px){.content{margin:16px 12px}.page-wrap{padding:24px 14px 48px}.order-summary{position:static}.trust-row{flex-wrap:wrap}}@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+</style>
+
+<link rel="canonical" href="https://clickablepins.online/checkout.html">
+<meta name="robots" content="noindex, follow">
 </head>
 <body>
 
@@ -233,7 +239,7 @@ function validateForm() {
 window.addEventListener('load', function() {
   if (typeof paypal === 'undefined') {
     document.getElementById('paypal-button-container').innerHTML =
-      '<p style="color:var(--red);font-size:13px;text-align:center;padding:16px;">⚠️ PayPal not loaded. Please add your Client ID to the script tag in the &lt;head&gt;.</p>';
+      '<p style="color:var(--red);font-size:13px;text-align:center;padding:16px;">⚠️ PayPal not loaded. Please refresh or contact support@clickablepins.online.</p>';
     return;
   }
 
@@ -280,7 +286,7 @@ window.addEventListener('load', function() {
         document.getElementById('checkoutForm').style.display = 'none';
         document.getElementById('successScreen').classList.add('show');
         window.scrollTo({top: 0, behavior: 'smooth'});
-        console.log('Payment complete:', details.id, details.payer.email_address);
+        // Do not log customer personal information.
       });
     },
 
